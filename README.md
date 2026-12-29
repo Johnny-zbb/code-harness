@@ -10,6 +10,10 @@ npx skills add Johnny-zbb/code-harness
 
 ## Skills
 
+### init-code-harness
+
+[Initialize a repository](skills/init-code-harness/SKILL.md) on explicit request. Reuse existing project automation, connect working routes to agent instructions, and verify one user path. Re-running reconciles missing setup without duplicating instructions.
+
 ### pstack
 
 [Choose a playbook](skills/pstack/SKILL.md) for a feature, bug fix or refactor. The adapter uses the target repository's verification commands and runtime skills. Includes three playbooks and six principles from [pstack](skills/pstack/UPSTREAM.md) under the [MIT license](skills/pstack/LICENSE).
@@ -24,10 +28,12 @@ Run [the maintenance audit](skills/maintain-verification-skill/SKILL.md) explici
 
 ## 从零接入
 
-1. 在目标仓库执行上面的安装命令，选择所需的 Skill。已有项目验证能力时可跳过创建。
-2. 用 `/create-verification-skill` 生成项目专属的验证流程。先跑通一条真实用户路径，清理环境后检查证据仍可读取。
+1. 在目标仓库执行上面的安装命令，选择 `init-code-harness`、`pstack` 和 `create-verification-skill`。需要全量审计时再选 `maintain-verification-skill`。
+2. 在 Agent 中输入「请使用 init-code-harness 初始化当前仓库」。已有项目验证 Skill 时直接复用，只有测试脚本时基于它们创建验证入口。初始化会补充项目指引、实跑一条用户路径，并在清理环境后核对证据。
 3. 新开会话，使用 `pstack` 修复一个可复现的问题。让 Agent 调用项目自己的验证流程，在同一入口对比修复前后的行为。
 4. 用 `/maintain-verification-skill` 全量核对功能地图。检查每项的执行结果和证据，单独记录无法验证的路径及原因。
+
+初始化结果为 `ready` 时，检查实际命令、观察结果和证据路径。若为 `blocked`，补齐报告中的缺失条件后再次执行初始化。同一项目重复接入应复用原有指引和功能地图。单条路径验收仅证明接入可用。
 
 ## Other skills
 

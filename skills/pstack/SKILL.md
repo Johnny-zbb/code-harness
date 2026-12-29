@@ -14,7 +14,7 @@ Read the matching playbook and only the principles needed for the task.
 - [Feature](playbooks/feature.md) for new behavior. Define observable success and compare viable designs before implementing.
 - [Bug fix](playbooks/bug-fix.md) for defects. Reproduce, isolate the cause and verify the original trigger on the same surface.
 - [Refactoring](playbooks/refactoring.md) for structural changes. Capture the current contract and compare before and after.
-- For an explicit full feature map audit, use the separately installed `/maintain-verification-skill`. If missing, identify the missing skill. The archived upstream workflow is reference material only.
+- For an explicit full feature map audit, use the separately installed `/maintain-verification-skill`. If missing, identify the missing skill.
 
 For other tasks follow the repository rules directly. A review request authorizes review only.
 

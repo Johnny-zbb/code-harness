@@ -26,6 +26,15 @@ Create a project-local verification harness that can launch, drive, observe, and
 
 Run [the maintenance audit](skills/maintain-verification-skill/SKILL.md) explicitly after user-facing changes. It compares the feature map with source, drives every mapped path, and reports `clean`, `changed` or `blocked` with evidence.
 
+### audit-documentation
+
+[Audit documentation](skills/audit-documentation/SKILL.md) against source and tests. Preserve contracts and design decisions, identify redundant implementation details and verify links after cleanup.
+
+安装时选择 `audit-documentation`。按需使用以下指令。
+
+- 只读审计：`使用 audit-documentation 审计 docs/，逐项列出源码证据和删除风险。`
+- 执行清理：`使用 audit-documentation 清理 docs/ 中的纯代码复述，保留契约和设计取舍，检查引用并报告前后变化。`
+
 ## 从零接入
 
 1. 在目标仓库执行上面的安装命令，选择 `init-code-harness`、`pstack` 和 `create-verification-skill`。需要全量审计时再选 `maintain-verification-skill`。
